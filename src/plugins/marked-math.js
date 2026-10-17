@@ -1,6 +1,7 @@
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
 import marked from 'marked'
+import { highlightCode } from './highlight'
 
 function _ () {
 }
@@ -189,7 +190,7 @@ const spoiler = {
   },
   renderer(token) {
     if (token.summary === undefined) {
-      return `<details>${token.text}</details>`
+      return `<details>${this.parser.parse(token.tokens)}</details>`
     } else {
       return `<details><summary>${token.summary}</summary>${this.parser.parse(token.tokens)}</details>`
     }
@@ -198,6 +199,8 @@ const spoiler = {
 /* eslint-enable */
 
 // math render support
+marked.setOptions({ highlight: highlightCode })
+
 marked.use({ extensions: [inlineMath, blockMath] })
 // other inline support
 marked.use({ extensions: [inlineSup, inlineSub, inlineHl] })
