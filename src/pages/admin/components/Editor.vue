@@ -102,7 +102,9 @@
   }
 </script>
 
-<style>
+<style lang="less">
+  @import '../../../styles/markdown.less';
+
   .editor {
     font-size: 16px;
     padding: 5px;

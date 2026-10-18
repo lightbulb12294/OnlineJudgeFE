@@ -182,18 +182,19 @@ const spoiler = {
         raw: match[0],
         summary: match[1],
         text: match[2],
+        summaryTokens: [],
         tokens: []
+      }
+      if (token.summary !== undefined) {
+        this.lexer.inline(token.summary.trim(), token.summaryTokens)
       }
       this.lexer.blockTokens(token.text, token.tokens)
       return token
     }
   },
   renderer(token) {
-    if (token.summary === undefined) {
-      return `<details>${this.parser.parse(token.tokens)}</details>`
-    } else {
-      return `<details><summary>${token.summary}</summary>${this.parser.parse(token.tokens)}</details>`
-    }
+    const summary = token.summary === undefined ? 'Details' : this.parser.parseInline(token.summaryTokens)
+    return `<details class="spoiler"><summary>${summary}</summary>${this.parser.parse(token.tokens)}</details>`
   }
 }
 /* eslint-enable */
